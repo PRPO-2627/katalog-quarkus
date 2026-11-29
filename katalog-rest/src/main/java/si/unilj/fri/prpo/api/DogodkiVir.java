@@ -22,31 +22,26 @@ public class DogodkiVir implements DogodkiApi {
 
     @Override
     public Dogodek createDogodek(@Valid @NotNull Dogodek dogodek) {
-        System.out.println("Poklicana je bila metoda za dodajanje dogodka!");
         return vDto(storitev.ustvariDogodek(vDomeno(dogodek)));
     }
 
     @Override
     public void deleteDogodek(String id) {
-        System.out.println("Poklicana je bila metoda za odstranitev dogodka!");
         storitev.odstraniDogodek(id);
     }
 
     @Override
     public Dogodek getDogodekById(String id) {
-        System.out.println("Poklicana je bila metoda za pridobitev dogodka po ID!");
         return vDto(storitev.pridobiDogodek(id));
     }
 
     @Override
     public List<Dogodek> getDogodki() {
-        System.out.println("Poklicana je bila metoda za pridobitev dogodka!");
         return storitev.pridobiDogodke().stream().map(DogodkiVir::vDto).toList();
     }
 
     @Override
     public Dogodek updateDogodek(String id, @Valid @NotNull Dogodek dogodek) {
-        System.out.println("Poklicana je bila metoda za posodobitev dogodka po ID!");
         return vDto(storitev.posodobiDogodek(id, vDomeno(dogodek)));
     }
 
