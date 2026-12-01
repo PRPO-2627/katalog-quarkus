@@ -10,6 +10,7 @@ import static org.mockito.Mockito.when;
 import java.util.List;
 import java.util.Optional;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -28,6 +29,7 @@ public class DogodekStoritevVPomnilnikuTest {
     DogodekStoritevVPomnilniku storitev;
 
     @Test
+    @DisplayName("😱")
     void testOdstraniDogodek() {
         when(repozitorij.odstrani("1")).thenReturn(true);
 
