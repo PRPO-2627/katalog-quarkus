@@ -52,7 +52,11 @@ public class DogodkiVirTest {
 
         Dogodek nov = new Dogodek().ime("Koncert").cena(10.0).lokacija(new Lokacija().ime("Dvorana").naslov("Ulica 1"));
 
-        assertEquals("1", vir.createDogodek(nov).getId());
+        final Dogodek ustvarjenDogodek = vir.createDogodek(nov);
+        assertEquals("1", ustvarjenDogodek.getId());
+        assertEquals("Koncert", ustvarjenDogodek.getIme());
+        assertEquals("Dvorana", ustvarjenDogodek.getLokacija().getIme());
+        assertEquals("Ulica 1", ustvarjenDogodek.getLokacija().getNaslov());
     }
 
     @Test
