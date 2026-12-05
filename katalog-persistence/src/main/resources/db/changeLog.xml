@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <property name="tip.datum" value="TIMESTAMPTZ" dbms="postgresql"/>
+    <!-- MariaDB ne hrani časovnega pasu -->
+    <property name="tip.datum" value="DATETIME(6)" dbms="mariadb"/>
+
+    <!-- Že izvedenih changeSetov ne spreminjaj; za spremembe sheme dodaj novega. -->
+    <changeSet id="1-dogodek" author="katalog">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="dogodek"/>
+            </not>
+        </preConditions>
+        <createTable tableName="dogodek">
+            <column name="id" type="VARCHAR(36)">
+                <constraints primaryKey="true" primaryKeyName="dogodek_pkey"/>
+            </column>
+            <column name="ime" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cena" type="DOUBLE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="datum" type="${tip.datum}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="lokacija_ime" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="lokacija_naslov" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

@@ -3,13 +3,28 @@
 Minimalen večmodulni projekt Maven, ki prikazuje REST API, izdelan z ogrodjem
 Quarkus. Modul `katalog-api` vsebuje REST vmesnik, modul `katalog-services` pa
 CDI storitev za upravljanje dogodkov. Modul `katalog-persistence`
-vsebuje model in DAO s shrambo v pomnilniku. `katalog-api` je odvisen od `katalog-services` in
+vsebuje model in JDBC DAO za PostgreSQL. `katalog-api` je odvisen od `katalog-services` in
 `katalog-persistence`, `katalog-services` pa od `katalog-persistence`.
 
 ## Zahteve
 
 - Java 25 ali novejša
 - Maven 3.9 ali novejši
+- Docker z Docker Compose
+
+## Podatkovna baza
+
+```shell
+docker compose -f deployment/docker-compose.yml up -d --wait
+```
+
+Shemo ob zagonu aplikacije ustvari in posodablja Liquibase iz
+`katalog-persistence/src/main/resources/db/changeLog.xml`. Za spremembo sheme dodaj
+nov `changeSet`. Bazo skupaj s podatki izbrišeš z:
+
+```shell
+docker compose -f deployment/docker-compose.yml down -v
+```
 
 ## Gradnja
 
