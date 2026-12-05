@@ -5,7 +5,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import si.unilj.fri.prpo.persistenca.jpa.DogodekPanacheRepozitorij;
+import si.unilj.fri.prpo.persistenca.jpa.JpaDogodekDao;
 
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -17,7 +17,7 @@ class DogodekPersistencaStoritevTest {
     JdbcDogodekDao jdbcDao;
 
     @Mock
-    DogodekPanacheRepozitorij jpaRepozitorij;
+    JpaDogodekDao jpaDao;
 
     @InjectMocks
     DogodekPersistencaStoritev storitev;
@@ -29,7 +29,7 @@ class DogodekPersistencaStoritevTest {
         storitev.odstrani("1");
 
         verify(jdbcDao).odstrani("1");
-        verifyNoInteractions(jpaRepozitorij);
+        verifyNoInteractions(jpaDao);
     }
 
     @Test
@@ -38,7 +38,7 @@ class DogodekPersistencaStoritevTest {
 
         storitev.odstrani("1");
 
-        verify(jpaRepozitorij).odstrani("1");
+        verify(jpaDao).odstrani("1");
         verifyNoInteractions(jdbcDao);
     }
 }

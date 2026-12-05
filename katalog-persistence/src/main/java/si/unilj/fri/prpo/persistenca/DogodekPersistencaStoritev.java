@@ -3,7 +3,7 @@ package si.unilj.fri.prpo.persistenca;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
-import si.unilj.fri.prpo.persistenca.jpa.DogodekPanacheRepozitorij;
+import si.unilj.fri.prpo.persistenca.jpa.JpaDogodekDao;
 import si.unilj.fri.prpo.persistenca.model.Dogodek;
 
 import java.util.List;
@@ -11,7 +11,7 @@ import java.util.Optional;
 
 /**
  * Vstopna točka v persistenčni nivo. Nastavitev {@code katalog.persistenca.nacin}
- * določa, ali se uporabi JDBC DAO ali JPA (Panache) repozitorij.
+ * določa, ali se uporabi JDBC DAO ali JPA (Panache) DAO.
  */
 @ApplicationScoped
 public class DogodekPersistencaStoritev {
@@ -28,7 +28,7 @@ public class DogodekPersistencaStoritev {
     JdbcDogodekDao jdbcDao;
 
     @Inject
-    DogodekPanacheRepozitorij jpaRepozitorij;
+    JpaDogodekDao jpaDao;
 
     public Dogodek shrani(Dogodek dogodek) {
         return dao().shrani(dogodek);
@@ -53,7 +53,7 @@ public class DogodekPersistencaStoritev {
     private DogodekDao dao() {
         return switch (nacin) {
             case JDBC -> jdbcDao;
-            case JPA -> jpaRepozitorij;
+            case JPA -> jpaDao;
         };
     }
 }
