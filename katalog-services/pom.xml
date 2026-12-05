@@ -10,9 +10,14 @@
         <version>1.0.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>katalog-cdi</artifactId>
+    <artifactId>katalog-services</artifactId>
 
     <dependencies>
+        <dependency>
+            <groupId>si.unilj.fri.prpo</groupId>
+            <artifactId>katalog-persistence</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>jakarta.enterprise</groupId>
             <artifactId>jakarta.enterprise.cdi-api</artifactId>
