@@ -10,8 +10,9 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>katalog-cdi</module>
-        <module>katalog-rest</module>
+        <module>katalog-persistence</module>
+        <module>katalog-services</module>
+        <module>katalog-api</module>
     </modules>
 
     <properties>
@@ -33,7 +34,12 @@
 
             <dependency>
                 <groupId>si.unilj.fri.prpo</groupId>
-                <artifactId>katalog-cdi</artifactId>
+                <artifactId>katalog-persistence</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>si.unilj.fri.prpo</groupId>
+                <artifactId>katalog-services</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>
