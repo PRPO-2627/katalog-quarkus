@@ -10,7 +10,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -68,7 +69,7 @@ class JdbcDogodekDao implements DogodekDao {
              PreparedStatement stavek = povezava.prepareStatement(sql)) {
             stavek.setString(1, dogodek.ime());
             stavek.setObject(2, dogodek.cena());
-            stavek.setObject(3, dogodek.datum());
+            stavek.setObject(3, dogodek.datum().withOffsetSameInstant(ZoneOffset.UTC).toLocalDateTime());
             stavek.setString(4, dogodek.lokacija().ime());
             stavek.setString(5, dogodek.lokacija().naslov());
             stavek.setString(6, dogodek.id());
@@ -101,7 +102,7 @@ class JdbcDogodekDao implements DogodekDao {
                 vrstica.getString("id"),
                 vrstica.getString("ime"),
                 vrstica.getDouble("cena"),
-                vrstica.getObject("datum", OffsetDateTime.class),
+                vrstica.getObject("datum", LocalDateTime.class).atOffset(ZoneOffset.UTC),
                 new Lokacija(vrstica.getString("lokacija_ime"), vrstica.getString("lokacija_naslov")));
     }
 }
