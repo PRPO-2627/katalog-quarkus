@@ -1,4 +1,4 @@
-package si.unilj.fri.prpo.cdi.model;
+package si.unilj.fri.prpo.persistenca.model;
 
 import java.time.OffsetDateTime;
 

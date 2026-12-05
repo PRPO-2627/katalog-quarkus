@@ -2,8 +2,8 @@
 
 Minimalen večmodulni projekt Maven, ki prikazuje REST API, izdelan z ogrodjem
 Quarkus. Modul `katalog-api` vsebuje REST vmesnik, modul `katalog-services` pa
-CDI storitev za upravljanje dogodkov v pomnilniku. Modul `katalog-persistence`
-je zaenkrat prazen. `katalog-api` je odvisen od `katalog-services` in
+CDI storitev za upravljanje dogodkov. Modul `katalog-persistence`
+vsebuje model in DAO s shrambo v pomnilniku. `katalog-api` je odvisen od `katalog-services` in
 `katalog-persistence`, `katalog-services` pa od `katalog-persistence`.
 
 ## Zahteve

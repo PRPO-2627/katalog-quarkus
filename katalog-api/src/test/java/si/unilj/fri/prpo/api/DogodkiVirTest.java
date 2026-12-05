@@ -25,8 +25,8 @@ public class DogodkiVirTest {
     @InjectMocks
     DogodkiVir vir;
 
-    private final si.unilj.fri.prpo.cdi.model.Dogodek dogodek = new si.unilj.fri.prpo.cdi.model.Dogodek(
-            "1", "Koncert", 10.0, null, new si.unilj.fri.prpo.cdi.model.Lokacija("Dvorana", "Ulica 1"));
+    private final si.unilj.fri.prpo.persistenca.model.Dogodek dogodek = new si.unilj.fri.prpo.persistenca.model.Dogodek(
+            "1", "Koncert", 10.0, null, new si.unilj.fri.prpo.persistenca.model.Lokacija("Dvorana", "Ulica 1"));
 
     @Test
     void testGetDogodekById() {

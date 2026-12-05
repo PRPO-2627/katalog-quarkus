@@ -16,36 +16,37 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import si.unilj.fri.prpo.persistenca.DogodekDao;
 import si.unilj.fri.prpo.cdi.izjeme.DogodekNiNajdenException;
-import si.unilj.fri.prpo.cdi.model.Dogodek;
+import si.unilj.fri.prpo.persistenca.model.Dogodek;
 
 @ExtendWith(MockitoExtension.class)
 public class DogodekStoritevVPomnilnikuTest {
     @Mock
-    DogodekRepozitorij repozitorij;
+    DogodekDao dogodekDao;
 
     @InjectMocks
     DogodekStoritevVPomnilniku storitev;
 
     @Test
     void testOdstraniDogodek() {
-        when(repozitorij.odstrani("1")).thenReturn(true);
+        when(dogodekDao.odstrani("1")).thenReturn(true);
 
         storitev.odstraniDogodek("1");
 
-        verify(repozitorij).odstrani("1");
+        verify(dogodekDao).odstrani("1");
     }
 
     @Test
     void testOdstraniNeobstojecDogodek() {
-        when(repozitorij.odstrani("1")).thenReturn(false);
+        when(dogodekDao.odstrani("1")).thenReturn(false);
 
         assertThrows(DogodekNiNajdenException.class, () -> storitev.odstraniDogodek("1"));
     }
 
     @Test
     void testPosodobiDogodek() {
-        when(repozitorij.posodobi(any())).thenReturn(true);
+        when(dogodekDao.posodobi(any())).thenReturn(true);
 
         Dogodek posodobljen = storitev.posodobiDogodek("1", new Dogodek(null, "Koncert", 10.0, null, null));
 
@@ -55,25 +56,25 @@ public class DogodekStoritevVPomnilnikuTest {
     @Test
     void testPridobiDogodek() {
         Dogodek dogodek = new Dogodek("1", "Koncert", 10.0, null, null);
-        when(repozitorij.najdi("1")).thenReturn(Optional.of(dogodek));
+        when(dogodekDao.najdi("1")).thenReturn(Optional.of(dogodek));
 
         assertEquals(dogodek, storitev.pridobiDogodek("1"));
     }
 
     @Test
     void testPridobiDogodke() {
-        when(repozitorij.najdiVse()).thenReturn(List.of());
+        when(dogodekDao.najdiVse()).thenReturn(List.of());
 
         assertEquals(List.of(), storitev.pridobiDogodke());
     }
 
     @Test
     void testUstvariDogodek() {
-        when(repozitorij.shrani(any())).thenAnswer(klic -> klic.getArgument(0));
+        when(dogodekDao.shrani(any())).thenAnswer(klic -> klic.getArgument(0));
 
         Dogodek ustvarjen = storitev.ustvariDogodek(new Dogodek(null, "Koncert", 10.0, null, null));
 
         assertNotNull(ustvarjen.id());
-        verify(repozitorij).shrani(ustvarjen);
+        verify(dogodekDao).shrani(ustvarjen);
     }
 }

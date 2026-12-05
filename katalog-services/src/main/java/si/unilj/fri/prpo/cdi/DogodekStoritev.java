@@ -2,7 +2,7 @@ package si.unilj.fri.prpo.cdi;
 
 import java.util.List;
 
-import si.unilj.fri.prpo.cdi.model.Dogodek;
+import si.unilj.fri.prpo.persistenca.model.Dogodek;
 
 public interface DogodekStoritev {
 

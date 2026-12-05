@@ -2,8 +2,9 @@ package si.unilj.fri.prpo.cdi;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import si.unilj.fri.prpo.persistenca.DogodekDao;
 import si.unilj.fri.prpo.cdi.izjeme.DogodekNiNajdenException;
-import si.unilj.fri.prpo.cdi.model.Dogodek;
+import si.unilj.fri.prpo.persistenca.model.Dogodek;
 
 import java.util.List;
 import java.util.UUID;
@@ -12,36 +13,36 @@ import java.util.UUID;
 public class DogodekStoritevVPomnilniku implements DogodekStoritev {
 
     @Inject
-    DogodekRepozitorij repozitorij;
+    DogodekDao dogodekDao;
 
     @Override
     public Dogodek ustvariDogodek(Dogodek dogodek) {
         String id = UUID.randomUUID().toString();
-        return repozitorij.shrani(zIdentifikatorjem(id, dogodek));
+        return dogodekDao.shrani(zIdentifikatorjem(id, dogodek));
     }
 
     @Override
     public void odstraniDogodek(String id) {
-        if (!repozitorij.odstrani(id)) {
+        if (!dogodekDao.odstrani(id)) {
             throw new DogodekNiNajdenException(id);
         }
     }
 
     @Override
     public Dogodek pridobiDogodek(String id) {
-        return repozitorij.najdi(id)
+        return dogodekDao.najdi(id)
                 .orElseThrow(() -> new DogodekNiNajdenException(id));
     }
 
     @Override
     public List<Dogodek> pridobiDogodke() {
-        return repozitorij.najdiVse();
+        return dogodekDao.najdiVse();
     }
 
     @Override
     public Dogodek posodobiDogodek(String id, Dogodek dogodek) {
         Dogodek posodobljenDogodek = zIdentifikatorjem(id, dogodek);
-        if (!repozitorij.posodobi(posodobljenDogodek)) {
+        if (!dogodekDao.posodobi(posodobljenDogodek)) {
             throw new DogodekNiNajdenException(id);
         }
         return posodobljenDogodek;

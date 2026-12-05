@@ -45,14 +45,14 @@ public class DogodkiVir implements DogodkiApi {
         return vDto(storitev.posodobiDogodek(id, vDomeno(dogodek)));
     }
 
-    private static si.unilj.fri.prpo.cdi.model.Dogodek vDomeno(Dogodek dogodek) {
+    private static si.unilj.fri.prpo.persistenca.model.Dogodek vDomeno(Dogodek dogodek) {
         Lokacija lokacija = dogodek.getLokacija();
-        return new si.unilj.fri.prpo.cdi.model.Dogodek(
+        return new si.unilj.fri.prpo.persistenca.model.Dogodek(
                 dogodek.getId(), dogodek.getIme(), dogodek.getCena(), dogodek.getDatum(),
-                new si.unilj.fri.prpo.cdi.model.Lokacija(lokacija.getIme(), lokacija.getNaslov()));
+                new si.unilj.fri.prpo.persistenca.model.Lokacija(lokacija.getIme(), lokacija.getNaslov()));
     }
 
-    private static Dogodek vDto(si.unilj.fri.prpo.cdi.model.Dogodek dogodek) {
+    private static Dogodek vDto(si.unilj.fri.prpo.persistenca.model.Dogodek dogodek) {
         return new Dogodek()
                 .id(dogodek.id())
                 .ime(dogodek.ime())
