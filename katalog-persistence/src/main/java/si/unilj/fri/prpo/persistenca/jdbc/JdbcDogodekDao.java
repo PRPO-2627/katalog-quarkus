@@ -1,7 +1,8 @@
-package si.unilj.fri.prpo.persistenca;
+package si.unilj.fri.prpo.persistenca.jdbc;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import si.unilj.fri.prpo.persistenca.DogodekDao;
 import si.unilj.fri.prpo.persistenca.model.Dogodek;
 import si.unilj.fri.prpo.persistenca.model.Lokacija;
 
@@ -17,7 +18,7 @@ import java.util.List;
 import java.util.Optional;
 
 @ApplicationScoped
-class JdbcDogodekDao implements DogodekDao {
+public class JdbcDogodekDao implements DogodekDao {
 
     private static final String VSTAVI = """
             INSERT INTO dogodek (ime, cena, datum, lokacija_ime, lokacija_naslov, id)

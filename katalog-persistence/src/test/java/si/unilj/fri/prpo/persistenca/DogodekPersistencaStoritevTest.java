@@ -5,6 +5,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import si.unilj.fri.prpo.persistenca.jdbc.JdbcDogodekDao;
 import si.unilj.fri.prpo.persistenca.jpa.JpaDogodekDao;
 
 import static org.mockito.Mockito.verify;
