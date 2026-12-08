@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Že izvedenih changeSetov ne spreminjaj; za spremembe sheme dodaj novega. -->
+    <changeSet id="1-dogodek" author="katalog">
+        <createTable tableName="dogodek">
+            <column name="id" type="VARCHAR(36)">
+                <constraints primaryKey="true" primaryKeyName="dogodek_pkey"/>
+            </column>
+            <column name="ime" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cena" type="DOUBLE">
+                <constraints nullable="false"/>
+            </column>
+            <!-- brez časovnega pasu (v PostgreSQL TIMESTAMP), vrednosti so v UTC -->
+            <column name="datum" type="DATETIME(6)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="lokacija_ime" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="lokacija_naslov" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

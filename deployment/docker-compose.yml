@@ -1,0 +1,42 @@
+name: katalog
+
+services:
+  postgres:
+    image: postgres:19-alpine
+    container_name: katalog-postgres
+    environment:
+      POSTGRES_DB: katalog
+      POSTGRES_USER: katalog
+      POSTGRES_PASSWORD: katalog
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # od PostgreSQL 18 je podatkovna mapa podmapa te poti (ne več .../data)
+      - katalog-podatki:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U katalog -d katalog"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mariadb:
+    image: mariadb:13
+    container_name: katalog-mariadb
+    environment:
+      MARIADB_DATABASE: katalog
+      MARIADB_USER: katalog
+      MARIADB_PASSWORD: katalog
+      MARIADB_ROOT_PASSWORD: katalog
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - katalog-mariadb-podatki:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  katalog-podatki:
+  katalog-mariadb-podatki:
