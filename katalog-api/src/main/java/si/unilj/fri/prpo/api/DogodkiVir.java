@@ -1,5 +1,6 @@
 package si.unilj.fri.prpo.api;
 
+import java.time.ZoneOffset;
 import java.util.List;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -48,7 +49,7 @@ public class DogodkiVir implements DogodkiApi {
     private static si.unilj.fri.prpo.persistenca.model.Dogodek vDomeno(Dogodek dogodek) {
         Lokacija lokacija = dogodek.getLokacija();
         return new si.unilj.fri.prpo.persistenca.model.Dogodek(
-                dogodek.getId(), dogodek.getIme(), dogodek.getCena(), dogodek.getDatum(),
+                dogodek.getId(), dogodek.getIme(), dogodek.getCena(), dogodek.getDatum() == null ? null : dogodek.getDatum().toInstant(),
                 new si.unilj.fri.prpo.persistenca.model.Lokacija(lokacija.getIme(), lokacija.getNaslov()));
     }
 
@@ -57,7 +58,7 @@ public class DogodkiVir implements DogodkiApi {
                 .id(dogodek.id())
                 .ime(dogodek.ime())
                 .cena(dogodek.cena())
-                .datum(dogodek.datum())
+                .datum(dogodek.datum() == null ? null : dogodek.datum().atOffset(ZoneOffset.UTC))
                 .lokacija(new Lokacija().ime(dogodek.lokacija().ime()).naslov(dogodek.lokacija().naslov()));
     }
 }

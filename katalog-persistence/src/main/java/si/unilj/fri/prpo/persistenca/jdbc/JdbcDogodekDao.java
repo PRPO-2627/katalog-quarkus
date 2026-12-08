@@ -11,8 +11,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDateTime;
-import java.time.ZoneOffset;
+import java.sql.Timestamp;
+import java.util.Calendar;
+import java.util.TimeZone;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -71,7 +72,7 @@ public class JdbcDogodekDao implements DogodekDao {
              PreparedStatement stavek = povezava.prepareStatement(sql)) {
             stavek.setString(1, dogodek.ime());
             stavek.setObject(2, dogodek.cena());
-            stavek.setObject(3, dogodek.datum().withOffsetSameInstant(ZoneOffset.UTC).toLocalDateTime());
+            stavek.setTimestamp(3, Timestamp.from(dogodek.datum()), utc());
             stavek.setString(4, dogodek.lokacija().ime());
             stavek.setString(5, dogodek.lokacija().naslov());
             stavek.setString(6, dogodek.id());
@@ -99,12 +100,17 @@ public class JdbcDogodekDao implements DogodekDao {
         }
     }
 
+    // stolpec datum ne hrani časovnega pasu; vrednosti so vedno v UTC
+    private static Calendar utc() {
+        return Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+    }
+
     private static Dogodek vDogodek(ResultSet vrstica) throws SQLException {
         return new Dogodek(
                 vrstica.getString("id"),
                 vrstica.getString("ime"),
                 vrstica.getDouble("cena"),
-                vrstica.getObject("datum", LocalDateTime.class).atOffset(ZoneOffset.UTC),
+                vrstica.getTimestamp("datum", utc()).toInstant(),
                 new Lokacija(vrstica.getString("lokacija_ime"), vrstica.getString("lokacija_naslov")));
     }
 }
