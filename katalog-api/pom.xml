@@ -18,10 +18,6 @@
             <artifactId>katalog-services</artifactId>
         </dependency>
         <dependency>
-            <groupId>si.unilj.fri.prpo</groupId>
-            <artifactId>katalog-persistence</artifactId>
-        </dependency>
-        <dependency>
             <groupId>io.quarkus</groupId>
             <artifactId>quarkus-rest-jackson</artifactId>
         </dependency>
