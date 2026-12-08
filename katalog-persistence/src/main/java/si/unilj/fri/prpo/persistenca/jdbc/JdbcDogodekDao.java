@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Optional;
 
 @ApplicationScoped
+@JdbcPersistenca
 public class JdbcDogodekDao implements DogodekDao {
 
     private static final String VSTAVI = """

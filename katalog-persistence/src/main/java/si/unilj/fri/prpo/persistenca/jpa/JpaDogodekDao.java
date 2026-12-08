@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 @ApplicationScoped
+@JpaPersistenca
 public class JpaDogodekDao implements DogodekDao {
 
     @Inject

@@ -3,7 +3,11 @@
 Minimalen večmodulni projekt Maven, ki prikazuje REST API, izdelan z ogrodjem
 Quarkus. Modul `katalog-api` vsebuje REST vmesnik, modul `katalog-services` pa
 CDI storitev za upravljanje dogodkov. Modul `katalog-persistence`
-vsebuje model ter JDBC DAO in JPA DAO (s Panache repozitorijem) za PostgreSQL; med njima preklaplja nastavitev `katalog.persistenca.nacin` (`jdbc` ali `jpa`). `katalog-api` je odvisen od `katalog-services` in
+vsebuje model ter JDBC DAO in JPA DAO (s Panache repozitorijem) za PostgreSQL.
+CDI producer izbere DAO glede na nastavitev `katalog.persistenca.nacin`
+(`jdbc` ali `jpa`). Brez te nastavitve uporabi JPA. Za preklop ob naslednjem
+zagonu istega artefakta nastavi okoljsko spremenljivko `KATALOG_PERSISTENCA_NACIN`.
+`katalog-api` je odvisen od `katalog-services` in
 `katalog-persistence`, `katalog-services` pa od `katalog-persistence`.
 
 ## Zahteve
