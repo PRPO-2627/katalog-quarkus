@@ -9,7 +9,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import si.unilj.fri.prpo.persistenca.model.Dogodek;
 import si.unilj.fri.prpo.persistenca.model.Lokacija;
 
-import java.time.OffsetDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,7 +22,7 @@ import static org.mockito.Mockito.when;
 class JpaDogodekDaoTest {
 
     private final Dogodek dogodek = new Dogodek("1", "Koncert", 10.0,
-            OffsetDateTime.parse("2026-12-01T19:00:00Z"), new Lokacija("Dvorana", "Ulica 1"));
+            Instant.parse("2026-12-01T19:00:00Z"), new Lokacija("Dvorana", "Ulica 1"));
 
     @Mock
     DogodekPanacheRepozitorij repozitorij;

@@ -4,11 +4,12 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import si.unilj.fri.prpo.persistenca.model.Dogodek;
 import si.unilj.fri.prpo.persistenca.model.Lokacija;
 
-import java.time.LocalDateTime;
-import java.time.ZoneOffset;
+import java.time.Instant;
 
 @Entity
 @Table(name = "dogodek")
@@ -22,8 +23,9 @@ public class DogodekEntiteta {
 
     Double cena;
 
-    // stolpec ne hrani časovnega pasu, vrednost je vedno v UTC
-    LocalDateTime datum;
+    // stolpec ne hrani časovnega pasu; Hibernate zapiše čas v UTC (quarkus.hibernate-orm.jdbc.timezone)
+    @JdbcTypeCode(SqlTypes.TIMESTAMP)
+    Instant datum;
 
     @Column(name = "lokacija_ime")
     String lokacijaIme;
@@ -41,12 +43,12 @@ public class DogodekEntiteta {
     void prepisi(Dogodek dogodek) {
         ime = dogodek.ime();
         cena = dogodek.cena();
-        datum = dogodek.datum().withOffsetSameInstant(ZoneOffset.UTC).toLocalDateTime();
+        datum = dogodek.datum();
         lokacijaIme = dogodek.lokacija().ime();
         lokacijaNaslov = dogodek.lokacija().naslov();
     }
 
     Dogodek vDogodek() {
-        return new Dogodek(id, ime, cena, datum.atOffset(ZoneOffset.UTC), new Lokacija(lokacijaIme, lokacijaNaslov));
+        return new Dogodek(id, ime, cena, datum, new Lokacija(lokacijaIme, lokacijaNaslov));
     }
 }
