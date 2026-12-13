@@ -17,6 +17,12 @@
             <groupId>si.unilj.fri.prpo</groupId>
             <artifactId>katalog-services</artifactId>
         </dependency>
+        <!-- implementacije DAO so potrebne le ob izvajanju; koda API jih ne vidi -->
+        <dependency>
+            <groupId>si.unilj.fri.prpo</groupId>
+            <artifactId>katalog-persistence</artifactId>
+            <scope>runtime</scope>
+        </dependency>
         <dependency>
             <groupId>io.quarkus</groupId>
             <artifactId>quarkus-rest-jackson</artifactId>
