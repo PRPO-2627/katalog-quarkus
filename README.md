@@ -42,3 +42,36 @@ mvn -pl katalog-api -am compile io.quarkus:quarkus-maven-plugin:3.40.1.1:dev
 ```
 
 Aplikacija posluša na naslovu `http://localhost:8080`. Preglej končne točke na `http://localhost:8080/api/v1/q/swagger-ui/`
+
+## Zagon v Dockerju
+
+Aplikacijo lahko namesto z Mavenom zaženeš v vsebniku. Ukaze izvedi v korenski mapi
+projekta; Java in Maven za to nista potrebna.
+
+```shell
+# 1. zaženi podatkovno bazo
+docker compose -f deployment/docker-compose.yml up -d --wait postgres
+
+# 2. zgradi sliko aplikacije
+docker build -f deployment/Dockerfile -t katalog .
+
+# 3. zaženi aplikacijo v istem omrežju kot bazo
+docker run --rm --name katalog-app -p 8080:8080 --network katalog_default -e QUARKUS_DATASOURCE_JDBC_URL=jdbc:postgresql://postgres:5432/katalog katalog
+```
+
+API je nato na voljo na `http://localhost:8080/api/v1/dogodki`.
+
+Z `--network katalog_default` se aplikacija priključi na omrežje, ki ga ustvari Docker
+Compose. V naslovu baze je `postgres` ime storitve iz `deployment/docker-compose.yml`;
+`localhost` bi znotraj vsebnika pomenil vsebnik aplikacije.
+
+Za uporabo JPA namesto JDBC pred zadnji `katalog` dodaj `-e KATALOG_PERSISTENCA_NACIN=jpa`.
+
+V bazo lahko pogledaš z:
+
+```shell
+docker exec -it katalog-postgres psql -U katalog -d katalog
+```
+
+Aplikacijo ustaviš s `Ctrl+C`, bazo pa z `docker compose -f deployment/docker-compose.yml down`
+(podatki se ohranijo).
