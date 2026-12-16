@@ -3,6 +3,7 @@ package si.unilj.fri.prpo.persistenca;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Produces;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
+import si.unilj.fri.prpo.cdi.DogodekDao;
 import si.unilj.fri.prpo.persistenca.jdbc.JdbcPersistenca;
 import si.unilj.fri.prpo.persistenca.jpa.JpaPersistenca;
 

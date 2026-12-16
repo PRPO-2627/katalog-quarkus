@@ -1,6 +1,6 @@
-package si.unilj.fri.prpo.persistenca;
+package si.unilj.fri.prpo.cdi;
 
-import si.unilj.fri.prpo.persistenca.model.Dogodek;
+import si.unilj.fri.prpo.cdi.model.Dogodek;
 
 import java.util.List;
 import java.util.Optional;

@@ -6,8 +6,8 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import si.unilj.fri.prpo.persistenca.model.Dogodek;
-import si.unilj.fri.prpo.persistenca.model.Lokacija;
+import si.unilj.fri.prpo.cdi.model.Dogodek;
+import si.unilj.fri.prpo.cdi.model.Lokacija;
 
 import java.time.Instant;
 import java.util.List;

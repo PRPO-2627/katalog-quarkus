@@ -3,8 +3,8 @@ package si.unilj.fri.prpo.persistenca.jpa;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
-import si.unilj.fri.prpo.persistenca.DogodekDao;
-import si.unilj.fri.prpo.persistenca.model.Dogodek;
+import si.unilj.fri.prpo.cdi.DogodekDao;
+import si.unilj.fri.prpo.cdi.model.Dogodek;
 
 import java.util.List;
 import java.util.Optional;

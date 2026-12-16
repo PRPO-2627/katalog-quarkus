@@ -2,9 +2,9 @@ package si.unilj.fri.prpo.persistenca.jdbc;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import si.unilj.fri.prpo.persistenca.DogodekDao;
-import si.unilj.fri.prpo.persistenca.model.Dogodek;
-import si.unilj.fri.prpo.persistenca.model.Lokacija;
+import si.unilj.fri.prpo.cdi.DogodekDao;
+import si.unilj.fri.prpo.cdi.model.Dogodek;
+import si.unilj.fri.prpo.cdi.model.Lokacija;
 
 import javax.sql.DataSource;
 import java.sql.Connection;

@@ -1,8 +1,8 @@
 package si.unilj.fri.prpo.persistenca.jpa;
 
 import org.junit.jupiter.api.Test;
-import si.unilj.fri.prpo.persistenca.model.Dogodek;
-import si.unilj.fri.prpo.persistenca.model.Lokacija;
+import si.unilj.fri.prpo.cdi.model.Dogodek;
+import si.unilj.fri.prpo.cdi.model.Lokacija;
 
 import java.time.Instant;
 

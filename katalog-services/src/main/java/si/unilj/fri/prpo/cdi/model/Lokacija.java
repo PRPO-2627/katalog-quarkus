@@ -1,4 +1,4 @@
-package si.unilj.fri.prpo.persistenca.model;
+package si.unilj.fri.prpo.cdi.model;
 
 public record Lokacija(String ime, String naslov) {
 }
