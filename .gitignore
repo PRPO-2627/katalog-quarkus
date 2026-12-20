@@ -4,3 +4,4 @@
 *.iml
 .vscode/
 .DS_Store
+deployment/kubernetes/secrets.yaml

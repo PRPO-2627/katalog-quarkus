@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: katalog
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:19-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: katalog-config
+                  key: POSTGRES_DB
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: katalog-secret
+                  key: QUARKUS_DATASOURCE_USERNAME
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: katalog-secret
+                  key: QUARKUS_DATASOURCE_PASSWORD
+          readinessProbe:
+            exec:
+              # -h 127.0.0.1: med inicializacijo strežnik še ne posluša na TCP
+              command: ["sh", "-c", "pg_isready -h 127.0.0.1 -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
+            periodSeconds: 5
+          volumeMounts:
+            # od PostgreSQL 18 je podatkovna mapa podmapa te poti (ne več .../data)
+            - name: podatki
+              mountPath: /var/lib/postgresql
+  # vsak pod dobi svoj disk (podatki-postgres-0), ki ostane ob ponovnem zagonu
+  volumeClaimTemplates:
+    - metadata:
+        name: podatki
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: katalog
+spec:
+  # headless service, ki ga zahteva StatefulSet
+  clusterIP: None
+  selector:
+    app: postgres
+  ports:
+    - port: 5432
+      targetPort: 5432

@@ -75,3 +75,78 @@ docker exec -it katalog-postgres psql -U katalog -d katalog
 
 Aplikacijo ustaviš s `Ctrl+C`, bazo pa z `docker compose -f deployment/docker-compose.yml down`
 (podatki se ohranijo).
+
+## Zagon v Kubernetesu (kind)
+
+Potrebuješ Docker, [kind](https://kind.sigs.k8s.io/), `kubectl` in `make`. Ukaze
+izvedi v korenski mapi projekta.
+
+Pred prvim zagonom ustvari datoteko z gesli tako, da kopiraš
+`deployment/kubernetes/secrets.yaml.example` v `deployment/kubernetes/secrets.yaml`
+in zamenjaš vrednosti v `<...>`. Datoteke `secrets.yaml` ni v gitu.
+
+```shell
+make deploy    # ustvari gručo, zgradi sliko in postavi aplikacijo
+make forward   # odpre dostop na http://localhost:8000 (pusti teči)
+```
+
+| Ukaz | Opis |
+|---|---|
+| `make clean` | izbriše aplikacijo **skupaj s podatki v bazi** |
+| `make delete-cluster` | izbriše gručo kind |
+
+### Brez make
+
+Datoteko `secrets.yaml` pripravi enako kot zgoraj, nato izvedi:
+
+```shell
+# 1. ustvari gručo (samo prvič) in preveri, da je vozlišče Ready
+kind create cluster
+kubectl config use-context kind-kind
+kubectl get nodes
+
+# 2. zgradi sliko in jo naloži v gručo
+docker build -f deployment/Dockerfile -t katalog:local .
+kind load docker-image katalog:local
+
+# 3. postavi vse vire in počakaj, da so podi pripravljeni
+kubectl apply -f deployment/kubernetes/
+kubectl -n katalog get pods --watch    # prekini s Ctrl+C
+
+# 4. odpri dostop na http://localhost:8000 (pusti teči)
+kubectl -n katalog port-forward service/gateway 8000:8000
+```
+
+Po spremembi kode ali nastavitev ponovi 2. in 3. korak ter znova zaženi aplikacijo
+in prehod:
+
+```shell
+kubectl -n katalog rollout restart deployment/katalog deployment/gateway
+```
+
+Aplikacijo skupaj s podatki izbrišeš s `kubectl delete namespace katalog`, gručo pa
+s `kind delete cluster`.
+
+### API
+
+Zahtevki gredo prek API prehoda (nginx), ki dovoli 60 zahtevkov na minuto na naslov IP
+(s kratkimi sunki do 10 dodatnih). Aplikacija in baza sta dostopni samo znotraj gruče.
+
+| Metoda | Pot | Opis |
+|---|---|---|
+| `GET` | `/api/v1/dogodki` | vsi dogodki |
+| `POST` | `/api/v1/dogodki` | nov dogodek |
+| `GET` | `/api/v1/dogodki/{id}` | en dogodek |
+| `PUT` | `/api/v1/dogodki/{id}` | posodobi dogodek |
+| `DELETE` | `/api/v1/dogodki/{id}` | izbriši dogodek |
+
+Manifesti so v mapi `deployment/kubernetes/`:
+
+| Datoteka | Vsebina |
+|---|---|
+| `00-namespace.yaml` | namespace `katalog` |
+| `configmap.yaml` | nastavitve aplikacije in prehoda |
+| `secrets.yaml` | uporabniško ime in geslo baze |
+| `db.yaml` | PostgreSQL (StatefulSet) |
+| `api.yaml` | aplikacija |
+| `gateway.yaml` | API prehod |
