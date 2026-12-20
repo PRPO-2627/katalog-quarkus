@@ -1,0 +1,24 @@
+# Lokalni zagon (Docker Desktop, minikube, kind): API prehod (nginx), aplikacija in PostgreSQL v gruči.
+#
+# Pred zagonom preveri, da kubectl kaže na lokalno gručo:
+#   kubectl config current-context
+#   kubectl config use-context docker-desktop   # oziroma minikube, kind-kind
+#
+# Gesla: kopiraj secrets.yaml.example v secrets.yaml in ga izpolni (ni v gitu).
+#
+#   docker build -f deployment/Dockerfile -t katalog:local .
+#   # samo minikube:  minikube image load katalog:local
+#   # samo kind:      kind load docker-image katalog:local
+#   kubectl apply -f deployment/kubernetes/
+#
+# API (prek prehoda): http://localhost:8000/api/v1/dogodki
+# Če gruča ne podpira LoadBalancer (minikube, kind):
+#   kubectl -n katalog port-forward service/gateway 8000:8000
+#
+# Odstranitev skupaj s podatki: kubectl delete namespace katalog
+
+# Ime datoteke se začne z 00, da kubectl namespace ustvari pred ostalimi viri.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: katalog

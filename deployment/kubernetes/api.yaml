@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: katalog
+  namespace: katalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: katalog
+  template:
+    metadata:
+      labels:
+        app: katalog
+    spec:
+      initContainers:
+        # počakaj na bazo, ker Liquibase shemo ustvari ob zagonu aplikacije
+        - name: pocakaj-na-bazo
+          image: postgres:19-alpine
+          command: ["sh", "-c", "until pg_isready -h postgres -p 5432; do sleep 2; done"]
+      containers:
+        - name: katalog
+          image: katalog:local
+          # slika je zgrajena lokalno, ni je v registru
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: katalog-config
+            - secretRef:
+                name: katalog-secret
+          startupProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: katalog
+  namespace: katalog
+spec:
+  selector:
+    app: katalog
+  ports:
+    - port: 80
+      targetPort: 8080
